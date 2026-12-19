@@ -1,0 +1,119 @@
+:root {
+    --green: hsl(180, 29%, 50%);
+    --bg: hsl(180, 52%, 96%);
+    --gray: hsl(180, 8%, 52%);
+    --dark-green: hsl(180, 14%, 20%);
+}
+
+@font-face {
+    font-family: "League Spartan";
+    src: url("./LeagueSpartan-VariableFont_wght.ttf");
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "League Spartan", sans-serif;
+}
+
+.main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    width: 100vw;
+}
+
+
+.header {
+    background-color: var(--green);
+}
+
+.header img{
+    width: 100vw;
+}
+
+.jobs-div {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+    padding: 20px 50px;
+}
+
+.job-card {
+  background-color: #fff;
+  border-left: var(--green);
+  padding: 40px 30px;
+
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  box-shadow: 1px 4px 6px hsla(180, 29%, 50%, 0.7);
+}
+
+.company-logo {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: black;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 7px;
+}
+
+.job-info {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.company {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.company .new {
+    padding: 5px 8px;
+    border-radius: 15px;
+    background: var(--green);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.company .feat {
+    padding: 5px 8px;
+    border-radius: 15px;
+    background: var(--dark-green);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.job-details {
+  display: flex;
+  gap: 15px;
+  color: var(--gray)
+}
+
+.job-tags {
+  margin-left: auto;
+
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.job-tags span {
+  padding: 8px;
+  background-color: #effafa;
+  color: var(--green);
+  font-weight: 600;
+  font-size: 18px;
+}
