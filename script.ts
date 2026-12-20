@@ -32,6 +32,7 @@ function renderJobs(arr:Job[]): void {
     arr.forEach((card) => {
         let c = document.createElement("div");
         c.className = "job-card";
+        !card.featured ? c.style.borderLeft = "1px solid white" : c.style.borderLeft = "5px solid hsl(180, 29%, 50%)";
         c.innerHTML = `<div class="company-logo">
     <span><img src="${card.logo}"></span>
   </div>
@@ -39,8 +40,8 @@ function renderJobs(arr:Job[]): void {
   <div class="job-info">
     <div class="company">
       <span>${card.company}</span>
-      <span class="new">${card.new === true ? 'NEW!' : ''}</span>
-      <span class="feat">${card.featured === true ? 'FEATURED!' : ''}</span>
+      ${card.new ? `<span class="new">NEW!</span>` : ``}
+      ${card.featured ? `<span class="feat">FEATURED</span>` : ``}
     </div>
 
     <h3>${card.role}</h3>
@@ -53,12 +54,18 @@ function renderJobs(arr:Job[]): void {
   </div>
 
   <div class="job-tags">
-    <span>Frontend</span>
-    <span>Senior</span>
-    <span>HTML</span>
-    <span>CSS</span>
-    <span>JavaScript</span>
+    
   </div>`
+
+  let jobTags:string[] = [card.role, card.level];
+
+  let languagesTools = [...card.languages, ...card.tools];
+  jobTags = [...jobTags, ...languagesTools];
+  jobTags.forEach(el => {
+    let jobTagDiv = c.querySelector(".job-tags") as HTMLElement;
+    jobTagDiv.innerHTML += `<span>${el}</span>`;
+  })
+
   jobDiv.appendChild(c);
     });
 
@@ -67,3 +74,6 @@ function renderJobs(arr:Job[]): void {
 // append to div
 
 renderJobs(data);
+
+
+

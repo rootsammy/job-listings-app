@@ -44,8 +44,9 @@
 
 .job-card {
   background-color: #fff;
-  border-left: var(--green);
   padding: 40px 30px;
+  width: 100%;
+  border-radius: 5px;
 
   display: flex;
   align-items: center;
